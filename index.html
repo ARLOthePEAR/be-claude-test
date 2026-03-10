@@ -11,74 +11,162 @@
       padding: 0;
     }
 
+    :root {
+      --navy:       #0d1b2a;
+      --navy-mid:   #162236;
+      --navy-light: #1e3050;
+      --gold:       #c9a84c;
+      --gold-light: #e2c97e;
+      --gold-dim:   #7a6230;
+      --text-primary:   #f0ece4;
+      --text-secondary: #94a3b8;
+      --card-bg:    #162236;
+      --card-border:#1e3050;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f5f4f0;
-      color: #2c2c2c;
+      background: var(--navy);
+      color: var(--text-primary);
       min-height: 100vh;
     }
 
+    /* ── Header ── */
     header {
-      background: #1a1a1a;
-      color: #fff;
-      padding: 24px 40px;
-      border-bottom: 3px solid #b8a98a;
+      background: var(--navy-mid);
+      border-bottom: 2px solid var(--gold);
+      padding: 20px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-mark svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--gold);
     }
 
     header h1 {
-      font-size: 1.5rem;
-      font-weight: 400;
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+    }
+
+    header h1 span {
+      color: var(--gold);
+    }
+
+    .header-meta {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
       letter-spacing: 0.04em;
     }
 
+    /* ── Main ── */
     main {
-      padding: 48px 40px;
+      padding: 48px;
+      max-width: 1200px;
     }
 
+    .section-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold-dim);
+      margin-bottom: 20px;
+    }
+
+    /* ── KPI Grid ── */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 24px;
-      max-width: 960px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
     }
 
     .kpi-card {
-      background: #fff;
-      border: 1px solid #e0ddd6;
-      border-radius: 8px;
-      padding: 32px 28px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-top: 3px solid var(--gold);
+      border-radius: 6px;
+      padding: 32px 28px 28px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at top right, rgba(201,168,76,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .kpi-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 4px 24px rgba(201, 168, 76, 0.12);
     }
 
     .kpi-card .label {
-      font-size: 0.8rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #888;
+      letter-spacing: 0.1em;
+      color: var(--text-secondary);
     }
 
     .kpi-card .value {
-      font-size: 2.8rem;
-      font-weight: 300;
-      color: #1a1a1a;
+      font-size: 4rem;
+      font-weight: 200;
+      color: var(--gold-light);
       line-height: 1;
+      letter-spacing: -0.02em;
     }
 
     .kpi-card .subtext {
-      font-size: 0.85rem;
-      color: #b8a98a;
+      font-size: 0.78rem;
+      color: var(--gold-dim);
+      margin-top: 4px;
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>Brilliant Earth &mdash; Tech Team Dashboard</h1>
+    <div class="header-left">
+      <div class="logo-mark">
+        <!-- diamond SVG -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2 L22 9 L12 22 L2 9 Z"/>
+        </svg>
+      </div>
+      <h1>Brilliant Earth &mdash; <span>Tech Team Dashboard</span></h1>
+    </div>
+    <span class="header-meta">Last updated: —</span>
   </header>
 
   <main>
+    <p class="section-label">Key Performance Indicators</p>
     <div class="kpi-grid">
       <div class="kpi-card">
         <span class="label">Open Tickets</span>
